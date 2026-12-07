@@ -7,6 +7,7 @@ from pathlib import Path
 
 # obtain catalogue files from GitHub repository https://github.com/soler-he/catalogues
 BASE_URL = "https://raw.githubusercontent.com/soler-he/catalogues/main/"
+BASE_URL = "https://raw.githubusercontent.com/soler-he/catalogues/refs/heads/D7.6/" # TODO: remove this line after testing
 
 CATALOGUE_DIR = Path(tempfile.gettempdir()) / 'catalogues'
 
