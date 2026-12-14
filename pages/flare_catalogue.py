@@ -177,6 +177,6 @@ with details_container:
 st.write('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">To download the shown table as csv file, move the mouse over it and click on the <i class="fa-solid fa-download"></i> icon in the top right of the table.', unsafe_allow_html=True)
 
 st.markdown(
-    get_download_link(f"{fname}.csv", "Click here to download the full catalogue containing all columns as csv file!"),
+    get_download_link(f"{fname}.csv", '<span style="font-size:22px;"><i class="fa-solid fa-download"></i> Click here to download the full catalogue containing all columns as csv file!</span>'),
     unsafe_allow_html=True
 )
