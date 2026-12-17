@@ -133,7 +133,13 @@ else:
     st.write(grid1['selected_rows'])
     # st.image(grid1['selected_rows']['IP Radio Bursts'].values[0])
 
-st.write('Note for values marked with `*`: Acceleration is uncertain due to either poor height measurement or a small number of height-time measurements')
+st.markdown(
+    "Note for values marked with:<br>"
+    "`o` — Associated flare was fully or partly *occulted*, so no flare class could be assigned.<br>"
+    "`u` — The association between the flare and the SOLER CME was *unclear*.<br>"
+    "`*` — Acceleration is uncertain due to poor height measurements or few height–time measurements.",
+    unsafe_allow_html=True,
+)
 
 st.write('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">To download the shown table as csv file, move the mouse over it and click on the <i class="fa-solid fa-download"></i> icon in the top right of the table.', unsafe_allow_html=True)
 
