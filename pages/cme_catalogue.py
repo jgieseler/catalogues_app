@@ -84,19 +84,18 @@ for key in df_cme.keys():
 # gb.configure_side_bar()  # TODO: not working?
 # gb.configure_default_column(filter=True, groupable=True, value=True, enableRowGroup=True, aggFunc="sum")
 
-# Make NaT values invisible without removing them
-cell_stylejscode = JsCode("""
-        function(params) {
-                console.log(params.value);
-                if (params.value === 'NaT') {
-                        return {
-                                'color':'rgb(0, 0, 0, 0.0)',
-                                /// 'backgroundColor':'white'
-                        }
-                }
-};
+# Format datetime strings to always show YYYY-MM-DD HH:MM:SS (including seconds)
+# Returns empty string for NaT values
+datetime_formatter = JsCode("""
+function(params) {
+    if (!params.value || params.value === 'NaT') { return ''; }
+    return params.value.substring(0, 19).replace('T', ' ');
+}
 """)
-gb.configure_columns(column_names=time_columns, cellStyle=cell_stylejscode)
+
+for col in time_columns:
+    if col in df_cme.columns:
+        gb.configure_column(col, valueFormatter=datetime_formatter)
 
 gridOptions = gb.build()
 # gridOptions['pagination'] = True

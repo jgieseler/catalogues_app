@@ -84,19 +84,18 @@ gb.configure_column(
 # gb.configure_grid_options(onCellDoubleClicked=onCellDoubleClickedHandler)
 # gb.configure_grid_options(onCellClicked=onCellDoubleClickedHandler)
 
-# Make NaT values invisible without removing them
-cell_stylejscode = JsCode("""
-        function(params) {
-                console.log(params.value);
-                if (params.value === 'NaT') {
-                        return {
-                                'color':'rgb(0, 0, 0, 0.0)',
-                                /// 'backgroundColor':'white'
-                        }
-                }
-};
+# Format datetime strings to always show YYYY-MM-DD HH:MM:SS (including seconds)
+# Returns empty string for NaT values
+datetime_formatter = JsCode("""
+function(params) {
+    if (!params.value || params.value === 'NaT') { return ''; }
+    return params.value.substring(0, 19).replace('T', ' ');
+}
 """)
-gb.configure_columns(column_names=time_columns, cellStyle=cell_stylejscode)
+
+for col in time_columns:
+    if col in df_flare.columns:
+        gb.configure_column(col, valueFormatter=datetime_formatter)
 
 
 gridOptions = gb.build()
